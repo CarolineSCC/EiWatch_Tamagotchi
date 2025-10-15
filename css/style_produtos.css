@@ -1,0 +1,396 @@
+/* ==============================
+   RESET & BASE
+============================== */
+body {
+  margin: 0;
+  font-family: 'Press Start 2P', cursive;
+  background: url('assets/bg-pixel.png') repeat;
+  color: #103173;
+  overflow-x: hidden;
+}
+
+main {
+  margin: 0 auto;
+  margin-bottom: 80px; /* espaço antes do footer */
+}
+
+/* MENU MOBILE PRINCIPAL */
+.mobile-menu {
+  background-color: #2e76ba;
+  padding: 10px 20px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Cabeçalho do menu (logo + botão) */
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-logo {
+  height: 50px;
+}
+
+/* Botão ☰ */
+.menu-toggle {
+  font-size: 28px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Lista de links - escondida por padrão */
+.menu-list {
+  list-style: none;
+  padding: 10px 0 0 0;
+  margin: 0;
+  display: none;
+  flex-direction: column;
+}
+
+.menu-list.active {
+  display: flex;
+}
+
+/* Estilo dos links */
+.menu-list li {
+  margin: 10px 0;
+  text-align: left;
+}
+
+.menu-list li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  padding: 8px 12px;
+  display: block;
+  transition: background 0.3s;
+}
+
+.menu-list li a:hover {
+  background-color: #bedfff;
+  border-radius: 5px;
+}
+/* --- DESKTOP CONFIGURAÇÃO --- */
+@media (max-width: 480px) {
+  .menu-logo {
+    height: 70px;
+  }
+
+  .menu-toggle {
+    font-size: 60px;
+  }
+
+  .menu-list li a {
+    font-size: 26px;
+    padding: 22px 26px;
+  }
+
+  .menu-header {
+    padding: 0 12px;
+  }
+
+  .mobile-menu {
+    padding: 12px 12px;
+  }
+}
+
+/* ==============================
+   BACKGROUND ANIMADO
+============================== */
+.background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: #f5f7fa;
+  z-index: -1;
+  overflow: hidden;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+.cabecalho {
+  text-align: center;
+  margin-top: 150px;
+}
+.cabecalho h1 {
+  font-size: 45px;
+  color: #6aa8f7;
+  text-shadow: 2px 2px  #000000;
+}
+
+.cabecalho p {
+  font-size: 18px;
+  color: #2e76ba;
+  margin-bottom: 20px;
+}
+/* RESPONSIVO */
+@media (max-width: 450px) {
+  .cabecalho h1 {
+  font-size: 60px;
+}
+
+.cabecalho p {
+  font-size: 28px;
+}
+  
+}
+/* ==============================
+   PRODUTOS
+============================== */
+.store {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 20px;
+}
+
+.product {
+  background-color: #fff;
+  padding: 20px;
+  width: 220px;
+  text-align: center;
+  box-shadow: 3px 3px 8px #6aa8f7;
+}
+
+
+.product img {
+  width: 200px;
+  height: 250px;
+  image-rendering: pixelated;
+}
+
+.product h2 {
+  font-size: 20px;
+  margin: 15px 0 5px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.buy-button {
+  background-color: #2e76ba;
+  border:  solid #fff;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 12px;
+  padding: 12px 23px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.buy-button:hover {
+  background-color: #6b88b1;
+}
+@media (max-width: 450px) {
+  .store {
+  gap: 80px;
+  padding: 40px;
+  }
+
+  .product {
+  padding: 40px;
+  width: 440px;
+  box-shadow: 6px 6px 16px #6aa8f7;
+  }
+
+.product img {
+  width: 400px;
+  height: 500px;
+  }
+
+.product h2 {
+  font-size: 40px;
+  margin: 30px 0 5px;
+  }
+
+.buy-button {
+  font-size: 24px;
+  padding: 27px 46px;
+  margin-top: 20px;
+  }
+}
+
+/* ==============================
+   MODAL DE CADASTRO
+============================== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: #f5f7fa;
+  padding: 40px; /* aumentado */
+  width: 600px;  /* aumentado */
+  text-align: center;
+  border-radius: 8px;
+  position: relative;
+}
+
+.modal-content h2 {
+  color: #2e76ba;
+  margin-bottom: 15px;
+}
+
+.modal-content input {
+  width: 90%;
+  padding: 10px; /* ligeiramente aumentado */
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+}
+
+.modal-content button {
+  background: #2e76ba;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.modal-content button:hover {
+  background: #51779b;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px; right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Modal de sucesso também aumentado */
+.modalSucesso {
+  background-color: #f5f7fa;
+  padding: 40px;
+  width: 600px;
+  text-align: center;
+  border-radius: 8px;
+  position: relative;
+}
+
+.modalSucesso h2 {
+  color: #2e76ba;
+  margin-bottom: 15px;
+}
+
+.modalSucesso input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+}
+
+.modalSucesso button {
+  background: #2e76ba;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.modalSucesso button:hover {
+  background: #51779b;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+.footer {
+  background: linear-gradient(to right, #7a90b6, #2e76ba);
+  color: #fff;
+  padding: 50px 20px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo img {
+  width: 70px;
+  margin-bottom: 15px;
+}
+
+.footer h3 {
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links ul li {
+  margin: 8px 0;
+}
+
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #9ddcf5;
+}
+
+.footer-contact p {
+  margin: 5px 0;
+  line-height: 1.6;
+  max-width: 1000px;
+  font-size: 12px;
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+@media (max-width: 768px) {
+  .footer-container {
+    gap: 20px;
+  }
+}
