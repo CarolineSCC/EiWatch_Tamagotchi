@@ -267,35 +267,47 @@ section {
   font-size: 12px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 576px) { /* Usando 576px como um breakpoint de celular */
 
-  .hero {
-    max-height: 150vh;
-  }
+    /* Diminui a agressividade do aumento de fonte no mobile */
+    .retro h1 {
+        /* 60px é muito grande, tente algo mais moderado */
+        font-size: 38px;
+        margin-top: 80px; /* Manter a consistência */
+    }
 
-  .retro {
-    max-height: 200vh; /* diminui altura da seção no mobile */
-  }
-   .retro h1 {
-    font-size: 60px;
-    margin-top: 100px;
-  }
+    .retro p {
+        /* 30px também é muito grande, volte para um tamanho legível */
+        font-size: 18px;
+    }
 
-  .retro p {
-    font-size: 30px;
-  }
-  .hearts {
-    font-size: 20px;
-  }
+    /* O elemento 'tamagotchis' deve quebrar para uma coluna no mobile */
+    .tamagotchis {
+        flex-direction: column; /* Coloca um abaixo do outro */
+        gap: 20px; /* Reduz o espaçamento */
+    }
+    
+    .tamagotchis img {
+        width: 150px; /* Mantém um tamanho decente para o toque */
+    }
 
-  .tamagotchis img {
-    width: 180px;
-  }
+    .img-link img {
+        width: 200px; /* Mantém um tamanho razoável */
+    }
 
-  .img-link img {
-    width: 280px;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
+    .img-link img:hover {
+        /* Evite grandes transformações no mobile, pois não há "hover" por padrão */
+        transform: scale(1.1);
+    }
+   /* ... (resto do seu código mobile) ... */
 
-
+    .footer-container {
+        /* No mobile, os itens ficam um em cima do outro, o que já é padrão com flex-direction: column */
+        align-items: center;
+        text-align: center; /* Centraliza o texto */
+    }
+    
+    .footer-links ul {
+        text-align: center; /* Centraliza a lista de links */
+    }
 }
